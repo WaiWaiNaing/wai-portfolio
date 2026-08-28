@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-background: oklch(99% 0.002 80);
+  --color-foreground: oklch(14.5% 0.02 264);
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(14.5% 0.02 264);
+  --color-muted: oklch(94% 0.005 240);
+  --color-muted-foreground: oklch(52% 0.03 264);
+  --color-border: oklch(88% 0.01 240);
+  --color-primary-foreground: oklch(99% 0.002 80);
+
+  --color-teal: oklch(55% 0.09 200);
+  --color-teal-muted: oklch(88% 0.03 200);
+  --color-surface-tint: oklch(97.2% 0.004 250);
+  --color-surface-teal: oklch(97.5% 0.014 200);
+
+  --color-tint-1: oklch(96.5% 0.02 250);
+  --color-tint-2: oklch(96.5% 0.022 20);
+  --color-tint-3: oklch(96.5% 0.025 145);
+  --color-tint-4: oklch(96.8% 0.028 85);
+  --color-tint-5: oklch(96.5% 0.024 300);
+  --color-tint-6: oklch(96.5% 0.008 240);
+
+  --shadow-soft: 0 1px 2px oklch(14.5% 0.02 264 / 0.04), 0 4px 12px oklch(14.5% 0.02 264 / 0.05);
+  --shadow-soft-lg: 0 2px 4px oklch(14.5% 0.02 264 / 0.05), 0 12px 24px oklch(14.5% 0.02 264 / 0.08);
+
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .fade-in-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in-section {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .animate-fade-in {
+      animation: none;
+    }
+  }
+}
