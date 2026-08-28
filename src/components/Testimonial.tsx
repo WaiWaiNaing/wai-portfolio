@@ -1,25 +1,56 @@
 import { useEffect, useState } from "react";
-import { testimonials } from "../data/portfolio";
 import { FadeInSection } from "./FadeInSection";
+
+interface TestimonialItem {
+  name: string;
+  role: string;
+  quote: string;
+}
 
 const AUTO_ADVANCE_MS = 6000;
 
 export function Testimonial() {
+  const [items, setItems] = useState<TestimonialItem[] | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isPaused || testimonials.length <= 1) return;
+    let cancelled = false;
+
+    fetch("/api/testimonials")
+      .then((response) => {
+        if (!response.ok) throw new Error("Failed to load testimonials");
+        return response.json() as Promise<{ testimonials: TestimonialItem[] }>;
+      })
+      .then((data) => {
+        if (!cancelled) setItems(data.testimonials);
+      })
+      .catch((error: unknown) => {
+        console.error(error);
+        if (!cancelled) setItems([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!items || items.length <= 1 || isPaused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const id = setInterval(() => {
-      setActiveIndex((index) => (index + 1) % testimonials.length);
+      setActiveIndex((index) => (index + 1) % items.length);
     }, AUTO_ADVANCE_MS);
 
     return () => clearInterval(id);
-  }, [isPaused]);
+  }, [items, isPaused]);
 
-  const active = testimonials[activeIndex];
+  if (!items || items.length === 0) {
+    return null;
+  }
+
+  const active = items[activeIndex];
 
   return (
     <section
@@ -34,12 +65,14 @@ export function Testimonial() {
           <p className="max-w-prose text-xl font-light italic leading-relaxed text-foreground sm:text-2xl">
             “{active.quote}”
           </p>
-          <footer className="mt-4 text-sm text-muted-foreground">{active.author}</footer>
+          <footer className="mt-4 text-sm text-muted-foreground">
+            — {active.name}, {active.role}
+          </footer>
         </blockquote>
 
-        {testimonials.length > 1 && (
+        {items.length > 1 && (
           <div className="mt-6 flex gap-2" role="tablist" aria-label="Testimonials">
-            {testimonials.map((_, index) => (
+            {items.map((_, index) => (
               <button
                 key={index}
                 type="button"

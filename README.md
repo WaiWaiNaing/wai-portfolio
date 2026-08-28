@@ -8,7 +8,8 @@ Personal portfolio site for Wai Wai Naing, Senior Full-Stack Developer.
 - [Tailwind CSS v4](https://tailwindcss.com/) (CSS-based theme in `src/index.css`)
 - [lucide-react](https://lucide.dev/) for icons
 - Mostly static — the one exception is a Vercel serverless function (`api/testimonials.ts`)
-  that saves testimonial-form submissions to a [Neon](https://neon.tech) Postgres database
+  backed by [Neon](https://neon.tech) Postgres: it saves testimonial-form submissions (`POST`)
+  and serves approved ones to the live testimonial carousel (`GET`)
 
 ## Getting Started
 
@@ -32,7 +33,7 @@ The dev server runs at `http://localhost:5173`.
 
 ```
 api/
-└── testimonials.ts   # Vercel serverless function — POST saves a testimonial submission to Neon
+└── testimonials.ts   # Vercel serverless function — POST saves a submission, GET returns approved ones
 db/
 └── schema.sql         # Run once against Neon to create the testimonial_submissions table
 src/
@@ -59,8 +60,9 @@ pulling in a router for one extra page.
 
 ## Updating Content
 
-All page copy — name, experience entries, skills, testimonial, contact links — lives in
+Most page copy — name, experience entries, skills, contact links — lives in
 [`src/data/portfolio.ts`](src/data/portfolio.ts). Edit that file; no need to touch components.
+Testimonials are the exception — see below, they come from the database, not this file.
 
 ## Resume
 
@@ -70,8 +72,10 @@ folder as `resume.pdf` before deploying, or update `resumeUrl` in `src/data/port
 ## Testimonial Submission Form
 
 `/submit-testimonial.html` is a standalone page you can send to coworkers/managers so they can
-write a testimonial for you. Submissions are saved to a Neon Postgres database as **pending** —
-nothing appears on the live site automatically.
+write a testimonial for you. Submissions save to Neon as **pending**. The site's testimonial
+carousel fetches directly from the database (`GET /api/testimonials`, filtered to
+`status = 'approved'`) — nothing you haven't explicitly approved is ever fetchable by that
+endpoint, so a random submission can never reach the public site on its own.
 
 **One-time setup:**
 
@@ -92,21 +96,22 @@ npm run testimonials              # all submissions, ordered by sort_order then 
 npm run testimonials -- pending   # only pending ones
 ```
 
-Or query `testimonial_submissions` directly in Neon's SQL Editor. Once you're happy with a
-submission, copy its `name`/`role`/`quote` into the `testimonials` array in
-[`src/data/portfolio.ts`](src/data/portfolio.ts) so it shows up in the site's testimonial
-carousel, then mark it `approved` in the database for your own record-keeping:
+Or query `testimonial_submissions` directly in Neon's SQL Editor. To make a submission go live
+on the site, just approve it — no file edits or redeploy needed:
 
 ```sql
 UPDATE testimonial_submissions SET status = 'approved' WHERE id = <id>;
 ```
 
-Every submission also has a `sort_order` column (default `0`) controlling the order rows come
-back in — lower numbers first, ties broken by newest first. Adjust it with:
+It'll appear on the site on next page load (the API response is cached for up to 60 seconds).
+Every submission also has a `sort_order` column (default `0`) controlling display order — lower
+numbers first, ties broken by newest first:
 
 ```sql
 UPDATE testimonial_submissions SET sort_order = <n> WHERE id = <id>;
 ```
+
+Setting `status` back to `'pending'` or `'rejected'` removes it from the carousel again.
 
 ## Deployment
 

@@ -5,7 +5,6 @@ import type {
   NavLink,
   PersonalInfo,
   SkillCategory,
-  TestimonialInfo,
 } from "../types/portfolio";
 
 export const personalInfo: PersonalInfo = {
@@ -117,17 +116,5 @@ export const skillCategories: SkillCategory[] = [
     icon: Layers,
     tint: "tint-6",
     skills: ["React Native", "jQuery", "Tailwind CSS", "WordPress", "Concrete5"],
-  },
-];
-
-export const testimonials: TestimonialInfo[] = [
-  {
-    quote:
-      "Wai Wai is dependable, communicates clearly across technical and non-technical stakeholders, and takes ownership of problems through to resolution. She brings deep full-stack experience — spanning frontend, backend, API design, and cloud deployment.",
-    author: "— Engineering Manager, Laconic Co., Ltd.",
-  },
-  {
-    quote: "Testing data",
-    author: "— Alvin, Software Engineer, Laconic.co.th.",
   },
 ];

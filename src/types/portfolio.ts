@@ -37,11 +37,6 @@ export interface SkillCategory {
   skills: string[];
 }
 
-export interface TestimonialInfo {
-  quote: string;
-  author: string;
-}
-
 export interface NavLink {
   label: string;
   href: string;
