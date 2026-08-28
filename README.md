@@ -71,8 +71,10 @@ folder as `resume.pdf` before deploying, or update `resumeUrl` in `src/data/port
 
 ## Testimonial Submission Form
 
-`/submit-testimonial.html` is a standalone page you can send to coworkers/managers so they can
-write a testimonial for you. Submissions save to Neon as **pending**. The site's testimonial
+`/submit-testimonial` is a standalone page you can send to coworkers/managers so they can
+write a testimonial for you (it's technically served from `submit-testimonial.html` — a second
+Vite entry point rather than a router — but a Vercel rewrite in `vercel.json` makes the clean
+URL work too; share that one). Submissions save to Neon as **pending**. The site's testimonial
 carousel fetches directly from the database (`GET /api/testimonials`, filtered to
 `status = 'approved'`) — nothing you haven't explicitly approved is ever fetchable by that
 endpoint, so a random submission can never reach the public site on its own.

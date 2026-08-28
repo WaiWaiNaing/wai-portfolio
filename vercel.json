@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/submit-testimonial", "destination": "/submit-testimonial.html" }
+  ]
+}
