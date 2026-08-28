@@ -88,7 +88,7 @@ nothing appears on the live site automatically.
 **Reviewing submissions:** with `DATABASE_URL` in `.env.local` (see above), run:
 
 ```bash
-npm run testimonials              # all submissions, newest first
+npm run testimonials              # all submissions, ordered by sort_order then newest first
 npm run testimonials -- pending   # only pending ones
 ```
 
@@ -99,6 +99,13 @@ carousel, then mark it `approved` in the database for your own record-keeping:
 
 ```sql
 UPDATE testimonial_submissions SET status = 'approved' WHERE id = <id>;
+```
+
+Every submission also has a `sort_order` column (default `0`) controlling the order rows come
+back in — lower numbers first, ties broken by newest first. Adjust it with:
+
+```sql
+UPDATE testimonial_submissions SET sort_order = <n> WHERE id = <id>;
 ```
 
 ## Deployment
