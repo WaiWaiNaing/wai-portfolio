@@ -85,11 +85,21 @@ nothing appears on the live site automatically.
    - **Vercel (production):** run `vercel env add DATABASE_URL production` in your terminal and
      paste the connection string when prompted (never commit it to a file).
 
-**Reviewing submissions:** query `testimonial_submissions` directly in Neon's SQL Editor —
-`SELECT * FROM testimonial_submissions WHERE status = 'pending'`. Once you're happy with one,
-copy its `name`/`role`/`quote` into the `testimonials` array in
+**Reviewing submissions:** with `DATABASE_URL` in `.env.local` (see above), run:
+
+```bash
+npm run testimonials              # all submissions, newest first
+npm run testimonials -- pending   # only pending ones
+```
+
+Or query `testimonial_submissions` directly in Neon's SQL Editor. Once you're happy with a
+submission, copy its `name`/`role`/`quote` into the `testimonials` array in
 [`src/data/portfolio.ts`](src/data/portfolio.ts) so it shows up in the site's testimonial
-carousel, then mark it `approved` in the database for your own record-keeping.
+carousel, then mark it `approved` in the database for your own record-keeping:
+
+```sql
+UPDATE testimonial_submissions SET status = 'approved' WHERE id = <id>;
+```
 
 ## Deployment
 
