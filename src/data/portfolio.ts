@@ -120,7 +120,6 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
-// Placeholder duplicates so the carousel has multiple slides — replace with real testimonials.
 export const testimonials: TestimonialInfo[] = [
   {
     quote:
@@ -128,13 +127,7 @@ export const testimonials: TestimonialInfo[] = [
     author: "— Engineering Manager, Laconic Co., Ltd.",
   },
   {
-    quote:
-      "Wai Wai is dependable, communicates clearly across technical and non-technical stakeholders, and takes ownership of problems through to resolution. She brings deep full-stack experience — spanning frontend, backend, API design, and cloud deployment.",
-    author: "— Engineering Manager, Laconic Co., Ltd.",
-  },
-  {
-    quote:
-      "Wai Wai is dependable, communicates clearly across technical and non-technical stakeholders, and takes ownership of problems through to resolution. She brings deep full-stack experience — spanning frontend, backend, API design, and cloud deployment.",
-    author: "— Engineering Manager, Laconic Co., Ltd.",
+    quote: "Testing data",
+    author: "— Alvin, Software Engineer, Laconic.co.th.",
   },
 ];
